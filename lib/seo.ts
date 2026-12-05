@@ -103,6 +103,11 @@ export function pageMetadata(lang: Lang): Metadata {
   };
 }
 
+export const BREADCRUMBS = [
+  { name: AUTHOR.name, url: AUTHOR.url },
+  { name: SITE_NAME, url: `${SITE_URL}/` },
+];
+
 const FAQ_KEYS = [1, 2, 3, 4] as const;
 const STEP_KEYS = [1, 2, 3] as const;
 
@@ -186,6 +191,11 @@ export function structuredData(lang: Lang = "en") {
         accessibilityFeature: ["largePrint", "highContrastDisplay", "readingOrder"],
         featureList: FEATURES[lang],
         screenshot: `${SITE_URL}/og.png`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/#breadcrumbs`,
+        itemListElement: BREADCRUMBS.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: b.url })),
       },
       {
         "@type": "HowTo",
