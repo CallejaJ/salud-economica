@@ -30,7 +30,7 @@ The visual language shared by **PrintAllPDFs** and **Route Planner Andalucía**.
 | `--warn-bg` | `#3b2f12` | `#fffbeb` | Warning boxes |
 | `--warn-border` | `#f59e0b` | `#fcd34d` | Warning border |
 | `--warn-text` | `#fde68a` | `#92400e` | Warning text |
-| `--grid-dot` | `rgba(148,163,184,.16)` | `rgba(100,116,139,.22)` | Dot grid on `body` |
+| `--grid-line` | `rgba(148,163,184,.13)` | `rgba(100,116,139,.14)` | Line grid on `body` |
 | `--glow` | `rgba(20,184,166,.14)` | `rgba(13,148,136,.10)` | Header glow, hover fills |
 | `--glass-bg` | `rgba(15,23,42,.55)` | `rgba(255,255,255,.55)` | Glass header fill |
 | `--glass-border` | `rgba(148,163,184,.18)` | `rgba(15,23,42,.08)` | Glass header border |
@@ -55,7 +55,8 @@ Project-specific tokens (for example `--van` or `--drop-bg`) are allowed, must b
 | **Side padding** | `40px` desktop, `16px` under 640 px |
 | **Main spacing** | `.wrap` padding `24px 40px 64px` |
 | **Page structure** | `body` is a flex column with `min-height: 100vh`; `main` has `flex: 1` so the footer sticks to the bottom |
-| **Background** | `background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.5px); background-size: 16px 16px` |
+| **Background** | 1 px `--grid-line` lines every 32 px on `body` (two `linear-gradient`s, centred with `background-position: 50% 0`), with `isolation: isolate` |
+| **Background fade** | `body::before`, `position: fixed`, `z-index: -1`: three soft `radial-gradient` patches of `--bg`. The grid scrolls beneath them, so its lines fade out and return. No JavaScript |
 | **Overflow** | `overflow-x: clip` on `html, body` (never `hidden`: it breaks the sticky header) |
 | **Two-column grid** | `minmax(0, 1.4fr) minmax(0, 1fr)`, gap 24 px, one column under 900 px |
 | **Breakpoints** | 900 px (grids collapse), 640 px (padding 16 px, inputs 16 px font), 480 px (compact header, Beta badge hidden) |
@@ -129,7 +130,7 @@ All animation uses `motion/react` inside `MotionProvider` (`<MotionConfig reduce
 | Asset | Spec |
 |---|---|
 | **Logo / favicon SVG** | 64×64 viewBox, `rect rx="14"` in `#0f172a`, artwork in `#e2e8f0`, `#14b8a6`, `#2dd4bf`, `#94a3b8` |
-| **Open Graph image** | `public/og.png`, 1200×630, logo only, centered on the dark dot-grid background (square crops still show it) |
+| **Open Graph image** | `public/og.png`, 1200×630, logo only, centered on the dark line-grid background (square crops still show it) |
 | **LinkedIn cover** | 1584×396 HTML source in `tools/prompts/` or `linkedin/`, exported to PNG |
 
 ## Project Overrides
