@@ -86,14 +86,15 @@ Los apuntes viven solo en el navegador, así que la vista del mes incluye un pan
 | **`app/(en)` y `app/(es)`** | Una URL por idioma (`/` en inglés, `/es` en español), cada una con sus metadatos, `hreflang` y JSON-LD |
 | **`components/SiteDocument.tsx`** | Documento común: script de tema, JSON-LD, proveedores de idioma y animación, cabecera y pie |
 | **`components/HomePage.tsx`** | Estado de apuntes, mes, vista activa y avisos; datos de ejemplo etiquetados cuando no hay apuntes |
-| **Vista del mes** | `Verdict`, `MoneyBreakdown` y `EntryList` en tres columnas desde 1200 px |
+| **Cabecera** | `SiteHeader` con idioma, letra («Aa», palo seco u OpenDyslexic), tema y visita guiada («?») |
+| **Vista del mes** | `Verdict`, `MonthPace`, `MoneyBreakdown` y `EntryList` en tres columnas desde 1200 px |
 | **Formulario** | `EntryForm` con tipo, categoría por icono, importe, nota e interruptor de recurrente |
 | **Importador** | `StatementImport` y `DropZone`: lee el PDF, llama a la API y muestra la revisión |
 | **Copia de seguridad** | `BackupPanel` descarga y carga el archivo JSON con `lib/backup.ts` |
 | **Lógica** | `lib/finance.ts`, `lib/statement.ts`, `lib/storage.ts`, `lib/backup.ts`, sin React y con tests |
 | **API del extracto** | `app/api/statement/route.ts` con límite por IP y llamada a Claude |
 | **Claude API** | Lee extractos de bancos españoles y clasifica cada movimiento |
-| **localStorage** | Guarda los apuntes en `salud-economica.entries`, solo en el dispositivo |
+| **localStorage** | Guarda los apuntes en `salud-economica.entries`, solo en el dispositivo; las preferencias van en `theme`, `lang`, `font` y `salud-economica.tour` |
 
 ## Technology Stack
 
