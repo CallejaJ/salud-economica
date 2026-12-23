@@ -7,7 +7,7 @@ The visual language shared by **PrintAllPDFs** and **Route Planner Andalucía**.
 - **Tokens only**: components read CSS variables. A hex value outside `:root` or `html[data-theme="light"]` is a bug, with the documented exceptions (Beta badge, Google conic border, `#fff` on filled accent).
 - **Dark first**: `:root` holds the dark theme. Light overrides live in `html[data-theme="light"]`.
 - **One stylesheet**: `app/globals.css`, organized by commented sections (Header, Layout, Controls, Footer, Responsive). Class names are short, kebab-case and semantic (`.site-header`, `.panel`, `.beta-badge`).
-- **No frameworks**: no Tailwind, no component library, no web fonts.
+- **No frameworks**: no Tailwind, no component library, no web fonts. A project may self-host one font for accessibility when a decision record says so (Salud Económica: OpenDyslexic, see Project Overrides).
 
 ## Color Tokens
 
@@ -122,7 +122,7 @@ All animation uses `motion/react` inside `MotionProvider` (`<MotionConfig reduce
 
 - **Theme**: an inline script in `<body>` reads `localStorage("theme")`, falls back to `prefers-color-scheme`, and sets `document.documentElement.dataset.theme` before paint. `<html suppressHydrationWarning>` is required.
 - **Language**: `LanguageProvider` defaults to `en`, restores `es` from `localStorage("lang")`, and updates `document.documentElement.lang`. Strings live in `lib/strings.ts` as `{ en, es }` with the same keys; functions are allowed for plurals and interpolation.
-- The toggle order in the header is always **language first, theme second**.
+- The toggle order in the header is always **language first, theme second**. Extra header buttons go between or after them as listed in Project Overrides.
 
 ## Brand Assets
 
@@ -131,3 +131,20 @@ All animation uses `motion/react` inside `MotionProvider` (`<MotionConfig reduce
 | **Logo / favicon SVG** | 64×64 viewBox, `rect rx="14"` in `#0f172a`, artwork in `#e2e8f0`, `#14b8a6`, `#2dd4bf`, `#94a3b8` |
 | **Open Graph image** | `public/og.png`, 1200×630, logo only, centered on the dark dot-grid background (square crops still show it) |
 | **LinkedIn cover** | 1584×396 HTML source in `tools/prompts/` or `linkedin/`, exported to PNG |
+
+## Project Overrides
+
+Salud Económica departs from the shared values above where its readers, people with dyscalculia or dyslexia, need it. Each override has a decision record; everything not listed here follows the shared system.
+
+| Area | Override | Record |
+|---|---|---|
+| **Typeface** | `--font-body` is Verdana with a sans-serif fallback stack; letter spacing `--tracking: 0.07em` on every element, `--line-height: 1.5` | `0012-sans-serif-default.md` |
+| **Dyslexia font** | `html[data-font="dyslexic"]` switches `--font-body` to OpenDyslexic, self-hosted in `public/fonts` (400 and 700, SIL OFL), with tighter tracking and word spacing | `0010-opendyslexic-typeface.md`, `0011-compact-opendyslexic-spacing.md` |
+| **Font toggle** | Header "Aa" button; choice in `localStorage("font")`, applied before paint by the same inline script as the theme | `0010-opendyslexic-typeface.md` |
+| **Reading width** | Running text is capped at `--reading-width: 46ch` | `0012-sans-serif-default.md` |
+| **No italics** | No `font-style: italic` anywhere | `0012-sans-serif-default.md` |
+| **Verdict card** | 26 px title and 18 px line, larger than the shared type scale | `0004-larger-verdict-type.md` |
+| **Page intro** | No breadcrumbs; the app name is the page heading | `0007-no-breadcrumbs.md` |
+| **Header buttons** | Language, font ("Aa"), theme, then the guided tour "?" button | `0009-guided-tour.md` |
+| **Category tokens** | `--cat-*` colors for each spending category and income, defined in both themes | `0005`, `0006` |
+| **Month view** | Three columns from 1200 px, two from 900 px, one below | `CLAUDE.md` |

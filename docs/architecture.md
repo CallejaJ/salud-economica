@@ -13,12 +13,13 @@ Salud Económica is a Next.js app served by Vercel. The page runs in the browser
 | **Page** | `components/HomePage.tsx` | Owns entries, selected month, active view and toasts; shows labeled example data when empty |
 | **Month view** | `components/Verdict.tsx`, `MonthPace.tsx`, `MoneyBreakdown.tsx`, `EntryList.tsx` | Verdict sentence and color, pace of the current month (month passed next to money spent), money bar by category, entry list with delete and stop-from-month |
 | **Entry form** | `components/EntryForm.tsx` | Expense or income, category picker, amount, note and recurring switch |
+| **Header controls** | `components/SiteHeader.tsx`, `LanguageToggle.tsx`, `FontToggle.tsx`, `ThemeToggle.tsx` | Brand row, then language, font (sans-serif or OpenDyslexic), theme and the tour "?" button |
 | **Guided tour** | `components/GuidedTour.tsx` | Spotlight and card over each `data-tour` element; opens on the first visit, remembered in `localStorage("salud-economica.tour")`, started again by the header "?" button |
 | **Statement import** | `components/StatementImport.tsx`, `DropZone.tsx` | Reads the PDF, calls the API, falls back to the regex reader and shows the review list |
 | **Money logic** | `lib/finance.ts` | `entriesFor`, `summarize`, `monthPace`, `roughAmount`, `shareWord`, `parseAmount`, month helpers |
 | **Statement logic** | `lib/statement.ts` | `parseLines`, `guessCategory`, `cleanTransactions` |
 | **PDF text** | `lib/pdfText.ts` | `pdfToLines` with `pdfjs-dist`, up to 20 pages |
-| **Storage** | `lib/storage.ts` | `loadEntries`, `saveEntries` on `localStorage` |
+| **Storage** | `lib/storage.ts` | `loadEntries`, `saveEntries` on `localStorage("salud-economica.entries")`; preferences use their own keys: `theme`, `lang`, `font` and `salud-economica.tour` |
 | **Backup** | `lib/backup.ts`, `components/BackupPanel.tsx` | `toBackup`, `parseBackup`, `mergeEntries`; JSON download and load, all in the browser |
 | **Statement API** | `app/api/statement/route.ts` | Rate limit, Claude call with a JSON schema, validation |
 | **Rate limit** | `lib/rateLimit.ts` | In-memory fixed window per IP |

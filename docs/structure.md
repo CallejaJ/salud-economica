@@ -18,13 +18,14 @@ Every project follows a modular layout built for working with Claude Code: a sho
 | `.claude/skills/refactor/` | Safe refactor procedure | Yes |
 | `.claude/skills/release/` | Version bump, footer, README, tag and deploy | Yes |
 | `tools/scripts/` | Maintenance scripts (icon generation, data import) | Optional |
-| `tools/prompts/` | Reusable prompts and sources for LinkedIn posts and covers | Optional |
+| `tools/prompts/` | Reusable prompts and HTML sources for the Open Graph image and LinkedIn covers | Optional |
 | `app/` | Next.js routes, `layout.tsx`, `globals.css`, `robots.ts`, `sitemap.ts`, `api/` | Yes |
 | `components/` | React components, one per file, PascalCase file names | Yes |
 | `lib/` | Framework-free logic, `strings.ts`, `i18n.tsx`, `site.ts`, `seo.ts` | Yes |
 | `lib/__tests__/` | Jest unit tests for `lib/` | Yes |
 | `public/` | Favicon set, `og.png`, `llms.txt`, `site.webmanifest`, `images/logo.svg` | Yes |
-| `tests/` | E2E tests (`tests/e2e/`) and the static server they use | When there is a UI |
+| `public/fonts/` | Self-hosted web fonts with their license (`OFL.txt`); here OpenDyslexic, see `docs/decisions/0010-opendyslexic-typeface.md` | When the project ships a font |
+| `tests/` | E2E tests (`tests/e2e/`); they start the production build with `next start`, so run `npm run build` first | When there is a UI |
 | `.github/workflows/test.yml` | CI: `npm ci`, `npm test`, `npm run build` on Node 22 | Yes |
 
 ## Mapping From the Generic Layout
